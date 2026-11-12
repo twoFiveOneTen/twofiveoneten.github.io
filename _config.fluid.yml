@@ -51,6 +51,19 @@ footer:
 navbar:
   blog_title: "zkk's blog"
 
+  # 注意：Hexo 合并 _config.fluid.yml 与主题默认 _config.yml 时，数组是「按下标逐项合并」而不是整体替换
+  # （hexo-util deepMerge 的 arrayMerge：destination 先复制主题数组，再按位覆盖，短于主题数组时尾部原样保留），
+  # 所以这里不能只写 4 项来删掉「标签」——那样第 4 个槽位会被合并成「关于」，第 5 项仍是「关于」，导航栏会出现两个「关于」。
+  # 正确做法：把「标签」所在的槽位显式置为 link: null。主题 nav.ejs 对 `!each.submenu && !each.link` 的项直接 continue，
+  # 因此该项既不渲染也不报错。若将来升级主题（当前锁定 hexo-theme-fluid 1.8.14），需重新核对「标签」是否仍在此位置。
+  menu:
+    - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
+    - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill" }
+    - { key: "category", link: "/categories/", icon: "iconfont icon-category-fill" }
+    # 占位：屏蔽主题默认的「标签」导航项
+    - { key: "tag", link: null, icon: null }
+    - { key: "about", link: "/about/", icon: "iconfont icon-user-fill" }
+
 # About page (overrides Fluid's "Fluid" / "An elegant theme for Hexo" defaults)
 about:
   enable: true
